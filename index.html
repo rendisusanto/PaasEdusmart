@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduSmart Kuis dengan Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-container">
+    <!-- Dashboard Kategori -->
+    <div id="dashboard">
+      <h1>EduSmart Kuis</h1>
+      <h2>Pilih Kategori Kuis</h2>
+      <div id="categories">
+        <!-- tombol kategori muncul di sini -->
+      </div>
+    </div>
+
+    <!-- Konten Kuis -->
+    <div id="quiz-container" class="hidden">
+      <h1 id="quiz-title">EduSmart Kuis</h1>
+      <div id="question-container">
+        <div id="question">Loading question...</div>
+        <ul class="options" id="options-list"></ul>
+        <button id="submit-btn" disabled>Jawab</button>
+        <button id="back-btn" class="secondary-btn">Kembali ke Dashboard</button>
+      </div>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

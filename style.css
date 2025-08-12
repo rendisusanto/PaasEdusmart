@@ -1,0 +1,233 @@
+:root {
+  --biru-muda: #3a8edb;
+  --biru-tua: #1a3e6e;
+  --putih: #ffffff;
+  --abu-muda: #f0f4f8;
+  --abu-tua: #a0aec0;
+  --merah: #e74c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--abu-muda);
+  color: var(--biru-tua);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#app-container {
+  width: 100%;
+  max-width: 700px;
+  background: var(--putih);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(26, 62, 110, 0.2);
+  padding: 30px 40px;
+}
+
+/* Tampilkan / sembunyikan dengan kelas */
+.hidden {
+  display: none;
+}
+
+h1 {
+  margin: 0 0 15px;
+  font-weight: 700;
+  color: var(--biru-tua);
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 30px;
+  font-weight: 600;
+  color: var(--biru-tua);
+  text-align: center;
+}
+
+#categories {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  background: var(--biru-muda);
+  border: none;
+  color: var(--putih);
+  padding: 15px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(58, 142, 219, 0.6);
+  transition: background-color 0.3s ease;
+  min-width: 140px;
+  text-align: center;
+}
+
+.category-btn:hover {
+  background: var(--biru-tua);
+  box-shadow: 0 6px 15px rgba(26, 62, 110, 0.9);
+}
+
+/* Kuis */
+#question {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.options li {
+  margin-bottom: 15px;
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  background: var(--abu-muda);
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.option-label:hover {
+  background: var(--biru-muda);
+  color: var(--putih);
+}
+
+input[type="radio"] {
+  margin-right: 15px;
+  accent-color: var(--biru-muda);
+  cursor: pointer;
+}
+
+#submit-btn, #back-btn {
+  background: var(--biru-muda);
+  color: var(--putih);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  display: block;
+  margin: 10px auto 0 auto;
+  width: 200px;
+  box-shadow: 0 4px 10px rgba(58, 142, 219, 0.5);
+}
+
+#submit-btn:hover:not(:disabled),
+#back-btn:hover {
+  background: var(--biru-tua);
+  box-shadow: 0 6px 15px rgba(26, 62, 110, 0.7);
+}
+
+#submit-btn:disabled {
+  background: var(--abu-tua);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.secondary-btn {
+  background: var(--abu-tua);
+  color: var(--biru-tua);
+  box-shadow: none;
+}
+
+#result {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--biru-tua);
+  margin-top: 30px;
+}
+
+#result p.correct {
+  color: green;
+  font-weight: 600;
+}
+
+#result p.incorrect {
+  color: var(--merah);
+  font-weight: 600;
+}
+
+@media(max-width: 640px) {
+  #app-container {
+    padding: 20px;
+  }
+  #categories {
+    gap: 10px;
+  }
+  .category-btn {
+    min-width: 120px;
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
+
+/* TRANSITION & ANIMASI */
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+.fade-out {
+  animation: fadeOut 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeOut {
+  from {opacity: 1; transform: translateY(0);}
+  to {opacity: 0; transform: translateY(-15px);}
+}
+
+/* Hover dan klik efek tombol */
+.category-btn, #submit-btn, #back-btn {
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  user-select: none;
+}
+.category-btn:hover, #submit-btn:hover:not(:disabled), #back-btn:hover {
+  transform: scale(1.05);
+}
+.category-btn:active, #submit-btn:active:not(:disabled), #back-btn:active {
+  transform: scale(0.95);
+}
+
+/* Opsi jawaban highlight setelah submit */
+.option-label.correct {
+  background-color: #28a745; /* hijau */
+  color: white;
+  border-color: #1e7e34;
+}
+.option-label.incorrect {
+  background-color: #dc3545; /* merah */
+  color: white;
+  border-color: #a71d2a;
+}
+
+/* Background container smooth color change */
+#app-container {
+  transition: background-color 0.6s ease;
+}
